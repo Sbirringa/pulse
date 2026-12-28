@@ -377,8 +377,8 @@ def participants_map(db: Session, ids: list[int]) -> dict[int, int]:
 
 
 @app.get("/api/health")
-def health(db: Session = Depends(get_db)):
-    db.execute(text("select 1"))
+def health():
+    # [pulse-salute1] Fly chiama questo indirizzo ogni 30 secondi: niente database, altrimenti Neon non si sospende mai.
     return {"status": "ok"}
 
 
